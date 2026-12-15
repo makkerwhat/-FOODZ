@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPulse — Трекер харчування та калорій</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ВЕРХНЯ ПАНЕЛЬ НАВІГАЦІЇ -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-icon">🥥</div>
+                <div>
+                    <div class="brand-title">
+                        <h1>Foodz</h1>
+                    </div>
+                    <p class="brand-subtitle">Моніторинг нутрієнтів</p>
+                </div>
+            </div>
+
+            <!-- Перемикач дат -->
+            <div class="date-switcher">
+                <button id="prevDayBtn" class="icon-btn" title="Попередній день">◀</button>
+                <span id="currentDateLabel">Сьогодні</span>
+                <button id="nextDayBtn" class="icon-btn" title="Наступний день">▶</button>
+            </div>
+
+            <!-- Кнопки швидких дій -->
+            <div class="nav-actions">
+                <button id="themeToggleBtn" class="btn btn-secondary" title="Змінити тему">☀️</button>
+                <button id="openAiScanBtn" class="btn btn-ai">📷 AI Сканер</button>
+                <button id="openCalcBtn" class="btn btn-secondary">🧮 Норма</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ОСНОВА -->
+    <main class="container">
+
+        <!-- ВЕРХНІЙ ДАШБОРД -->
+        <section class="dashboard-grid">
+
+            <!-- Картка 1: Енергетичний баланс -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="card-label">Енергетичний баланс</span>
+                        <div class="kcal-main">
+                            <span id="consumedKcal">0</span>
+                            <span class="kcal-target">/ <span id="targetKcal">2450</span> ккал</span>
+                        </div>
+                    </div>
+                    <span id="targetBadge" class="badge">Підтримка</span>
+                </div>
+
+                <div class="progress-wrapper">
+                    <div class="progress-bar">
+                        <div id="kcalProgressBar" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span>Спожито: <strong id="consumedPercent">0%</strong></span>
+                        <span>Залишилось: <strong id="remainingKcal" class="text-emerald">2450</strong> ккал</span>
+                    </div>
+                </div>
+
+                <div class="mini-stats-grid">
+                    <div class="mini-box">
+                        <span>Базовий BMR:</span>
+                        <strong id="statBmr">1720 ккал</strong>
+                    </div>
+                    <div class="mini-box">
+                        <span>Продуктів:</span>
+                        <strong id="totalItemsCount">0 шт</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Картка 2: Макронутрієнти (БЖВ) -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-label">Макронутрієнти (БЖВ)</span>
+                    <span class="text-muted">Грами / Ціль</span>
+                </div>
+
+                <div class="macros-list">
+                    <div class="macro-item">
+                        <div class="macro-info">
+                            <span class="text-sky">Білки</span>
+                            <span><strong id="valProtein">0</strong> / <span id="targetProtein">160</span> г</span>
+                        </div>
+                        <div class="progress-bar sm">
+                            <div id="barProtein" class="progress-fill bg-sky" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="macro-item">
+                        <div class="macro-info">
+                            <span class="text-amber">Жири</span>
+                            <span><strong id="valFats">0</strong> / <span id="targetFats">70</span> г</span>
+                        </div>
+                        <div class="progress-bar sm">
+                            <div id="barFats" class="progress-fill bg-amber" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="macro-item">
+                        <div class="macro-info">
+                            <span class="text-emerald">Вуглеводи</span>
+                            <span><strong id="valCarbs">0</strong> / <span id="targetCarbs">290</span> г</span>
+                        </div>
+                        <div class="progress-bar sm">
+                            <div id="barCarbs" class="progress-fill bg-emerald" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="card-note">Пропорція: 30% Білки • 25% Жири • 45% Вуглеводи</p>
+            </div>
+
+            <!-- Картка 3: Водний баланс -->
+            <div class="card water-card">
+                <div class="card-header">
+                    <span class="card-label">Водний баланс</span>
+                    <span class="badge badge-blue">Ціль: <span id="waterTargetLiters">2.5</span> л</span>
+                </div>
+
+                <div class="water-center">
+                    <div class="water-amount">
+                        <span id="waterLiters">0.0</span> <span class="kcal-target">/ <span
+                                id="waterGoalLabel">2.5</span> л</span>
+                    </div>
+                    <p class="text-muted">Склянок по 250 мл: <strong id="waterGlassesCount" class="text-sky">0</strong>
+                    </p>
+                    <div id="waterGlassesContainer" class="glasses-row"></div>
+                </div>
+
+                <div class="btn-group">
+                    <button id="addWaterBtn" class="btn btn-water">+ 250 мл</button>
+                    <button id="resetWaterBtn" class="btn btn-secondary">Скинути</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ЩОДЕННИК ПРИЙОМІВ ЇЖІ -->
+        <section class="diary-section">
+            <div class="section-header">
+                <h2>Щоденник прийомів їжі</h2>
+                <p class="text-muted">Контроль раціону за категоріями доби</p>
+            </div>
+            <div id="mealsGrid" class="meals-grid"></div>
+        </section>
+
+    </main>
+
+    <!--КАЛЬКУЛЯТОР НОРМИ (Міффліна - Сан Жеора) -->
+    <div id="calcModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h3>Розрахунок добової норми</h3>
+                    <p class="text-muted">Формула Міффліна — Сан Жеора (BMR / TDEE)</p>
+                </div>
+                <button id="closeCalcBtn" class="icon-btn">✕</button>
+            </div>
+
+            <form id="calcForm" class="modal-form">
+                <div class="form-row">
+                    <div>
+                        <label>Стать</label>
+                        <select id="calcGender">
+                            <option value="male">Чоловіча</option>
+                            <option value="female">Жіноча</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Вік (років)</label>
+                        <input type="number" id="calcAge" value="18" min="10" max="100" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label>Вага (кг)</label>
+                        <input type="number" id="calcWeight" value="80" min="30" max="250" step="0.1" required>
+                    </div>
+                    <div>
+                        <label>Зріст (см)</label>
+                        <input type="number" id="calcHeight" value="188" min="100" max="250" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label>Рівень активності</label>
+                    <select id="calcActivity">
+                        <option value="1.2">Мінімальна (сидячий спосіб життя)</option>
+                        <option value="1.375">Легка (1-3 тренування/тиждень)</option>
+                        <option value="1.55" selected>Середня (3-5 тренувань/тиждень)</option>
+                        <option value="1.725">Висока (6-7 тренувань/тиждень)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Ваша мета</label>
+                    <select id="calcGoal">
+                        <option value="-400">Схуднення (-400 ккал)</option>
+                        <option value="0" selected>Підтримка поточної ваги</option>
+                        <option value="400">Набір м'язової маси (+400 ккал)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full">Розрахувати та застосувати</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ДОДАВАННЯ ПРОДУКТУ -->
+    <div id="addFoodModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h3 id="addModalTitle">Додати продукт</h3>
+                    <p class="text-muted">Оберіть зі списку або введіть власні БЖВ</p>
+                </div>
+                <button id="closeAddModalBtn" class="icon-btn">✕</button>
+            </div>
+
+            <!-- Перемикач режиму (З бази / Власний) -->
+            <div class="tab-switcher">
+                <button type="button" id="tabPresetBtn" class="tab-btn active">З бази продуктів</button>
+                <button type="button" id="tabCustomBtn" class="tab-btn">Власний продукт</button>
+                <button type="button" id="tabAiTextBtn" class="tab-btn">AI Текст</button>
+            </div>
+
+            <!-- Вкладка 1: З бази -->
+            <form id="presetFoodForm" class="modal-form">
+                <div>
+                    <label>Продукт (показники на 100 г)</label>
+                    <select id="presetFoodSelect"></select>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Вага порції (г)</label>
+                        <input type="number" id="presetGramsInput" value="150" min="1" max="3000" required>
+                    </div>
+                    <div class="mini-box" style="flex-direction: column; justify-content: center;">
+                        <span>Розраховано:</span>
+                        <strong id="presetPreviewText" class="text-emerald">0 ккал</strong>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Додати до раціону</button>
+            </form>
+
+            <!-- Вкладка 2: Власний продукт -->
+            <form id="customFoodForm" class="modal-form hidden">
+                <div>
+                    <label>Назва страви</label>
+                    <input type="text" id="customNameInput" placeholder="Напр. Сирники домашні" required>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Калорії (ккал)</label>
+                        <input type="number" id="customKcalInput" placeholder="320" min="0" required>
+                    </div>
+                    <div>
+                        <label>Вага порції (г)</label>
+                        <input type="number" id="customGramsInput" value="200" min="1" required>
+                    </div>
+                </div>
+                <div class="form-row" style="grid-template-columns: 1fr 1fr 1fr;">
+                    <div>
+                        <label>Білки (г)</label>
+                        <input type="number" id="customProtInput" placeholder="18" min="0" step="0.1" required>
+                    </div>
+                    <div>
+                        <label>Жири (г)</label>
+                        <input type="number" id="customFatsInput" placeholder="10" min="0" step="0.1" required>
+                    </div>
+                    <div>
+                        <label>Вуглеводи (г)</label>
+                        <input type="number" id="customCarbsInput" placeholder="35" min="0" step="0.1" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Зберегти страву</button>
+            </form>
+
+            <!-- Вкладка 3: Розрахунок КБЖВ за вільним текстовим описом -->
+            <div id="aiTextForm" class="modal-form hidden">
+                <div>
+                    <label>Опишіть страву або перекус у вільній формі</label>
+                    <textarea id="aiTextInput" rows="3"
+                        placeholder="Наприклад: 5 бутербродів з білим хлібом, маслом і шинкою або 200 г гречки та 2 смажених яйця"></textarea>
+                </div>
+
+                <button type="button" id="analyzeAiTextBtn" class="btn btn-ai" style="width: 100%;">Розрахувати
+                    БЖВ</button>
+
+                <div id="aiTextResultBox" class="ai-result-card hidden" style="margin-top: 8px;">
+                    <div class="ai-res-header">
+                        <strong id="aiTextTitle">Назва страви</strong>
+                        <span class="badge" id="aiTextGramsBadge">0 г</span>
+                    </div>
+                    <div class="ai-macros-grid">
+                        <div class="macro-mini"><span>Ккал</span><strong id="aiTextKcal">0</strong></div>
+                        <div class="macro-mini"><span>Білки</span><strong id="aiTextProt">0г</strong></div>
+                        <div class="macro-mini"><span>Жири</span><strong id="aiTextFats">0г</strong></div>
+                        <div class="macro-mini"><span>Вугл.</span><strong id="aiTextCarbs">0г</strong></div>
+                    </div>
+                    <div id="aiTextItemsList" class="meal-items"
+                        style="min-height: auto; max-height: 130px; margin-bottom: 10px;"></div>
+                    <button type="button" id="saveAiTextMealBtn" class="btn btn-primary" style="width: 100%;">✅ Додати в
+                        прийом їжі</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI ФОТОСКАНЕР СТРАВ -->
+    <div id="aiScanModal" class="modal-overlay hidden">
+        <div class="modal-box" style="max-width: 520px;">
+            <div class="modal-header">
+                <div>
+                    <h3>📷 AI Фотосканер страв</h3>
+                    <p class="text-muted">Розпізнавання інгредієнтів та БЖВ (Gemini Vision)</p>
+                </div>
+                <button id="closeAiModalBtn" class="icon-btn">✕</button>
+            </div>
+
+            <div class="modal-form">
+                <div>
+                    <label>Прийом їжі</label>
+                    <select id="aiMealTargetSelect">
+                        <option value="breakfast">🍳 Сніданок</option>
+                        <option value="lunch" selected>🥗 Обід</option>
+                        <option value="dinner">🍲 Вечеря</option>
+                        <option value="snacks">🍎 Перекуси та фрукти</option>
+                    </select>
+                </div>
+
+                <!-- Зона завантаження фото / прев'ю -->
+                <div class="upload-zone" id="aiUploadZone">
+                    <input type="file" id="aiPhotoInput" accept="image/*" class="hidden">
+                    <div id="aiUploadPlaceholder">
+                        <div style="font-size: 2rem; margin-bottom: 6px;">📸</div>
+                        <div style="font-weight: 600;">Натисніть, щоб завантажити фото страви</div>
+                        <div class="text-muted" style="font-size: 0.75rem; margin-top: 4px;">JPG, PNG або WebP — або
+                            оберіть демо-приклад нижче</div>
+                    </div>
+                    <div id="aiPreviewWrapper" class="preview-wrapper hidden">
+                        <img id="aiImagePreview" alt="Прев'ю страви">
+                        <div id="aiScanLaser" class="scan-laser hidden"></div>
+                        <button type="button" id="removeAiPhotoBtn" class="del-btn preview-remove"
+                            title="Прибрати фото">✕</button>
+                    </div>
+                </div>
+
+                <!-- Офлайн демо-пресети для миттєвого тесту -->
+                <div>
+                    <label>Швидкі демо-пресети (офлайн):</label>
+                    <div class="preset-chips">
+                        <button type="button" class="chip-btn" onclick="selectAiPreset('toast')">🥑
+                            Авокадо-тост</button>
+                        <button type="button" class="chip-btn" onclick="selectAiPreset('chicken')">🍗 Курка з
+                            рисом</button>
+                        <button type="button" class="chip-btn" onclick="selectAiPreset('borscht')">🍲 Борщ</button>
+                        <button type="button" class="chip-btn" onclick="selectAiPreset('oats')">🥣 Вівсянка</button>
+                    </div>
+                </div>
+
+                <button type="button" id="runAiAnalysisBtn" class="btn btn-ai w-full">✨ Проаналізувати страву через
+                    AI</button>
+
+                <!-- Блок результатів AI-розпізнавання -->
+                <div id="aiResultCard" class="ai-result-card hidden">
+                    <div class="card-header" style="align-items: center;">
+                        <strong id="aiDishTitle" style="font-size: 1rem;">Назва страви</strong>
+                        <span id="aiConfidenceBadge" class="badge">AI: 96%</span>
+                    </div>
+                    <div class="mini-stats-grid" style="grid-template-columns: repeat(4, 1fr); padding-top: 8px;">
+                        <div class="mini-box" style="flex-direction: column; align-items: center;">
+                            <span>Ккал</span><strong id="aiResKcal" class="text-emerald">0</strong>
+                        </div>
+                        <div class="mini-box" style="flex-direction: column; align-items: center;">
+                            <span>Білки</span><strong id="aiResProt" class="text-sky">0г</strong>
+                        </div>
+                        <div class="mini-box" style="flex-direction: column; align-items: center;">
+                            <span>Жири</span><strong id="aiResFats" class="text-amber">0г</strong>
+                        </div>
+                        <div class="mini-box" style="flex-direction: column; align-items: center;">
+                            <span>Вугл.</span><strong id="aiResCarbs">0г</strong>
+                        </div>
+                    </div>
+                    <div id="aiIngredientsList" class="meal-items" style="min-height: auto;"></div>
+                    <button type="button" id="commitAiMealBtn" class="btn btn-primary w-full">✅ Додати страву до
+                        щоденника</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Спливаюче сповіщення -->
+    <div id="toastNotification" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

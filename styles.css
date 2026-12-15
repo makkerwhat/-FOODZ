@@ -1,0 +1,863 @@
+:root {
+    --bg-navbar: rgba(15, 23, 42, 0.85);
+    --bg-main: #020617;
+    --bg-card: #0f172a;
+    --bg-inner: #090d16;
+    --border-color: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    /* Акцентні кольори (темна тема) */
+    --emerald: #10b981;
+    --sky: #38bdf8;
+    --ai-text: #6ee7b7;
+    --amber: #fbbf24;
+    --danger: #ef4444;
+}
+
+/* Світла тема */
+body.light-theme {
+    --bg-main: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-inner: #f8fafc;
+    --bg-navbar: rgba(255, 255, 255, 0.85);
+    --border-color: #e2e8f0;
+    --text-main: #0f172a;
+    --white_text-main: #f8fafc;
+    --text-muted: #64748b;
+
+    /* Насичені темніші відтінки для читабельності на білому */
+    --emerald: #059669;
+    --sky: #0284c7;
+    --amber: #d97706;
+    --ai-text: #01633c;
+}
+
+.macro-info span:first-child {
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* 1. Шапка сайту */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background-color: var(--bg-navbar);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 20px;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #059669, #2dd4bf);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 8px 24px -4px rgba(16, 185, 129, 0.35),
+        0 0 14px rgba(16, 185, 129, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand-icon:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px -2px rgba(16, 185, 129, 0.5),
+        0 0 18px rgba(16, 185, 129, 0.3);
+    cursor: pointer;
+}
+
+.brand-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-title h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.brand-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background-color: rgba(16, 185, 129, 0.12);
+    color: var(--emerald);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.badge-blue {
+    background-color: rgba(56, 189, 248, 0.12);
+    color: var(--sky);
+    border-color: rgba(56, 189, 248, 0.25);
+}
+
+/* Перемикач дат */
+.date-switcher {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-inner);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.icon-btn:hover {
+    background-color: var(--border-color);
+    color: var(--text-main);
+}
+
+#currentDateLabel {
+    padding: 0 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-width: 130px;
+    text-align: center;
+}
+
+/* Кнопки */
+.nav-actions,
+.btn-group {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-ai {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--ai-text);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.btn-ai:hover {
+    background-color: rgba(16, 185, 129, 0.25);
+}
+
+.btn-secondary {
+    background-color: var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color: #334155;
+    color: var(--white_text-main);
+}
+
+.btn-water {
+    flex: 1;
+    background-color: rgba(56, 189, 248, 0.15);
+    color: var(--sky);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.btn-water:hover {
+    background-color: rgba(56, 189, 248, 0.25);
+}
+
+/* 2. Головний контейнер та адаптивна сітка */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.card-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.kcal-main {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+.kcal-target {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* Прогрес-бари */
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background-color: #1e293b;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-bar.sm {
+    height: 8px;
+    margin-bottom: 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #2dd4bf);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.bg-sky {
+    background: var(--sky);
+}
+
+.bg-amber {
+    background: var(--amber);
+}
+
+.bg-emerald {
+    background: var(--emerald);
+}
+
+.text-sky {
+    color: var(--sky);
+}
+
+.text-amber {
+    color: var(--amber);
+}
+
+.text-emerald {
+    color: var(--emerald);
+}
+
+.text-muted {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.mini-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.mini-box {
+    background-color: var(--bg-inner);
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.mini-box strong {
+    color: var(--text-main);
+}
+
+/* БЖВ та Вода */
+.macros-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.macro-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+}
+
+.card-note {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.water-center {
+    text-align: center;
+}
+
+.water-amount {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.glasses-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    min-height: 24px;
+}
+
+/* 3. Секція прийомів їжі */
+.section-header {
+    margin-bottom: 16px;
+}
+
+.section-header h2 {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+}
+
+.meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 20px;
+}
+
+/* Картки прийомів їжі */
+.meal-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.meal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.meal-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.meal-icon {
+    font-size: 1.5rem;
+}
+
+.meal-title-group h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.meal-summary {
+    text-align: right;
+}
+
+.meal-kcal {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.meal-macros {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.meal-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 110px;
+    max-height: 215px;
+    /* Вміщує 3 рядки продуктів, далі — внутрішній скрол */
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-bottom: 14px;
+}
+
+/* Акуратний тонкий скролбар всередині картки */
+.meal-items::-webkit-scrollbar {
+    width: 5px;
+}
+
+.meal-items::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.meal-items::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+.meal-items::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+.empty-meal {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 16px 0;
+    font-style: italic;
+}
+
+.food-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-inner);
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+}
+
+.food-row-meta {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.del-btn {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    flex-shrink: 0;
+    /* Забороняє стискати кнопку, коли текст ліворуч довгий */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 8px;
+    border: none;
+    background: rgba(239, 68, 68, 0.14);
+    color: #ef4444;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.del-btn:hover {
+    background: rgba(239, 68, 68, 0.25);
+}
+
+.meal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+/* Модальні вікна та форми */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 24px;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.modal-form label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.modal-form input,
+.modal-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-inner);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.modal-form input:focus,
+.modal-form select:focus {
+    border-color: var(--emerald);
+}
+
+.btn-primary {
+    background-color: var(--emerald);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.w-full {
+    width: 100%;
+}
+
+/* Спливаюче сповіщення (Toast) та стан ліміту */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 60;
+    max-width: 340px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--amber);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    animation: slideUp 0.25s ease;
+}
+
+.toast.danger {
+    border-color: var(--danger);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Вкладки всередині модального вікна */
+.tab-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--bg-inner);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab-btn.active {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* AI Фотосканер */
+.upload-zone {
+    border: 2px dashed var(--border-color);
+    background-color: var(--bg-inner);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-zone:hover {
+    border-color: var(--emerald);
+}
+
+.preview-wrapper {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.preview-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.preview-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+    background-color: rgba(15, 23, 42, 0.85);
+}
+
+/* Лазерний промінь під час аналізу */
+.scan-laser {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--emerald), transparent);
+    box-shadow: 0 0 12px var(--emerald);
+    animation: scanMove 1.4s infinite ease-in-out;
+}
+
+@keyframes scanMove {
+    0% {
+        top: 0%;
+    }
+
+    50% {
+        top: 96%;
+    }
+
+    100% {
+        top: 0%;
+    }
+}
+
+.preset-chips {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.chip-btn {
+    background-color: var(--bg-inner);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.chip-btn:hover {
+    border-color: var(--emerald);
+}
+
+.ai-result-card {
+    background-color: var(--bg-inner);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-form textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input, var(--bg-body));
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.45;
+    resize: vertical;
+    transition: border-color 0.2s;
+}
+
+.modal-form textarea:focus {
+    outline: none;
+    border-color: #10b981;
+}
+
+
+.modal-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.modal-tabs .tab-btn {
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+/* Повертаємо нормальний порядок і ставимо «AI Текст» по центру знизу */
+#tabPresetBtn {
+    order: 1;
+}
+
+#tabCustomBtn {
+    order: 2;
+}
+
+#tabAiTextBtn {
+    order: 3;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 55%;
+}
+
+
+/* 4. Адаптивність для смартфонів */
+@media (max-width: 640px) {
+    .meals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-container {
+        justify-content: center;
+    }
+
+    .brand-subtitle {
+        display: none;
+    }
+}
